@@ -47,5 +47,4 @@ select  id
       , rad_start_lng
       , rad_end_lat
       , rad_end_lng
-      , acos(rad_start_lat)
 from    bike.trip_deltas;
