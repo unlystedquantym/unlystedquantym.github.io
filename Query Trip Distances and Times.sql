@@ -1,16 +1,24 @@
 use divvy;
 go
---declare @source geography = geography::Point(41.943631500000000, -88.00000000000000, 4326);
---declare @destination geography = geography::Point(41.973347640500000, -87.667855471400000, 4326);
---select  @source.STDistance(@destination) as Meters;
---select  @source.STDistance(@destination) / 1000 as Kilometers;
---select  @source.STDistance(@destination) / 1609.344 as Miles;
---with ll
---as (select  @source      as src
---          , @destination as dst)
---select  ll.src.STDistance(ll.dst) as meters
---from    ll;
---go
+drop table if exists bike.trip_times_rates;
+go
+create table bike.trip_times_rates
+    (id int not null
+   , ride_id varchar(32) null
+   , rideable_type varchar(32) null
+   , meters int null
+   , trip_seconds int null
+   , trip_ddhhmmss varchar(15) null
+   , trip_rate decimal(18, 1) null
+   , member_casual varchar(32) null
+   , source_table varchar(64) not null
+   , start_lat decimal(10, 5) null
+   , start_lng decimal(10, 5) null
+   , end_lat decimal(10, 5) null
+   , end_lng decimal(10, 5) null
+   , started_at datetime2(0) null
+   , ended_at datetime2(0) null);
+go
 with coords
 as (select  id
           , ride_id
@@ -50,6 +58,7 @@ as (select  td.id
           , td.rideable_type
           , cast(td.meters as int)                                                      as meters
           , td.trip_seconds
+          , cast(td.trip_seconds / 86400 as varchar(3))                                 as trip_days
           , convert(varchar(8), dateadd(second, td.trip_seconds, 0), 114)               as trip_hhmmss
           , cast(td.meters / cast(td.trip_seconds as decimal(18, 2)) as decimal(18, 1)) as trip_rate
           , td.member_casual
@@ -61,12 +70,30 @@ as (select  td.id
           , td.started_at
           , td.ended_at
     from    time_distance as td)
+insert into bike.trip_times_rates
+(
+    id
+  , ride_id
+  , rideable_type
+  , meters
+  , trip_seconds
+  , trip_ddhhmmss
+  , trip_rate
+  , member_casual
+  , source_table
+  , start_lat
+  , start_lng
+  , end_lat
+  , end_lng
+  , started_at
+  , ended_at
+)
 select  rates.id
       , rates.ride_id
       , rates.rideable_type
       , rates.meters
       , rates.trip_seconds
-      , rates.trip_hhmmss
+      , iif(rates.trip_days > 0, rates.trip_days + 'D ', '') + rates.trip_hhmmss
       , rates.trip_rate
       , rates.member_casual
       , rates.source_table

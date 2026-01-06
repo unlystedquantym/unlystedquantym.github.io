@@ -6,8 +6,8 @@ create table bike.divvy_tripdata
     (id int identity(1, 1) primary key clustered
    , ride_id varchar(32) null
    , rideable_type varchar(32) null
-   , started_at datetime2 null
-   , ended_at datetime2 null
+   , started_at datetime2(0) null
+   , ended_at datetime2(0) null
    , start_station_name varchar(128) null
    , start_station_id varchar(128) null
    , end_station_name varchar(128) null
@@ -171,22 +171,6 @@ select  ride_id
       , member_casual
       , 'bike.202508_divvy_tripdata'
 from    bike.[202508_divvy_tripdata];
-go
-select  ride_id
-      , rideable_type
-      , started_at
-      , ended_at
-      , start_station_name
-      , start_station_id
-      , end_station_name
-      , end_station_id
-      , start_lat
-      , start_lng
-      , end_lat
-      , end_lng
-      , member_casual
-      , 'bike.202509_divvy_tripdata'
-from    bike.[202509_divvy_tripdata];
 go
 insert into bike.divvy_tripdata
 select  ride_id
