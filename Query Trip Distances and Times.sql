@@ -8,7 +8,7 @@ create table bike.trip_times_rates
    , rideable_type varchar(32) null
    , meters int null
    , trip_seconds int null
-   , trip_ddhhmmss varchar(15) null
+   , trip_hhmmss varchar(15) null
    , trip_rate decimal(18, 1) null
    , member_casual varchar(32) null
    , source_table varchar(64) not null
@@ -77,7 +77,7 @@ insert into bike.trip_times_rates
   , rideable_type
   , meters
   , trip_seconds
-  , trip_ddhhmmss
+  , trip_hhmmss
   , trip_rate
   , member_casual
   , source_table
