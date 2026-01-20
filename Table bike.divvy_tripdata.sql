@@ -67,7 +67,7 @@ select  ride_id
       , end_lat
       , end_lng
       , member_casual
-      , 'bike.202501_divvy_tripdata'
+      , 'bike.202502_divvy_tripdata'
 from    bike.[202502_divvy_tripdata];
 go
 insert into bike.divvy_tripdata
@@ -186,6 +186,23 @@ select  ride_id
       , end_lat
       , end_lng
       , member_casual
+      , 'bike.202509_divvy_tripdata'
+from    bike.[202509_divvy_tripdata];
+go
+insert into bike.divvy_tripdata
+select  ride_id
+      , rideable_type
+      , started_at
+      , ended_at
+      , start_station_name
+      , start_station_id
+      , end_station_name
+      , end_station_id
+      , start_lat
+      , start_lng
+      , end_lat
+      , end_lng
+      , member_casual
       , 'bike.202510_divvy_tripdata'
 from    bike.[202510_divvy_tripdata];
 go
@@ -205,3 +222,35 @@ select  ride_id
       , member_casual
       , 'bike.202511_divvy_tripdata'
 from    bike.[202511_divvy_tripdata];
+go
+insert into bike.divvy_tripdata
+select  ride_id
+      , rideable_type
+      , started_at
+      , ended_at
+      , start_station_name
+      , start_station_id
+      , end_station_name
+      , end_station_id
+      , start_lat
+      , start_lng
+      , end_lat
+      , end_lng
+      , member_casual
+      , 'bike.202512_divvy_tripdata'
+from    bike.[202512_divvy_tripdata];
+go
+select  source_table
+      , count(distinct ride_id) as rides
+from    bike.divvy_tripdata
+group by source_table
+order by source_table;
+go
+select  datepart(year, ended_at)  as end_year
+      , datepart(month, ended_at) as end_month
+      , count(distinct ride_id)   as rides
+from    bike.divvy_tripdata
+group by datepart(year, ended_at)
+       , datepart(month, ended_at)
+order by end_year
+       , end_month;
